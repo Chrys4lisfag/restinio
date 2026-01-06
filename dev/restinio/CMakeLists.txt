@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.10)
 
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.31.0")
+    cmake_policy(SET CMP0177 NEW)
+endif()
+
 if(NOT RESTINIO_LIBRARY_NAME)
     # That must be the case when RESTinio is used as a dependency.
     set(RESTINIO_LIBRARY_NAME restinio)
